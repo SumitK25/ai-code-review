@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Review</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h1>AI Code Review</h1>
+            </div>
+            <p class="tagline">Supports Python · JavaScript · Java — Auto Detection</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Controls -->
+        <div class="controls-bar">
+            <div class="lang-badge" id="detectedLang">
+                <i class="fas fa-circle-notch fa-spin"></i>
+                <span>Auto Detect</span>
+            </div>
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="reviewCode()">
+                    <i class="fas fa-search"></i> Review Code
+                </button>
+                <button class="btn btn-cyan" onclick="analyzeComplexity()">
+                    <i class="fas fa-project-diagram"></i> Complexity
+                </button>
+                <button class="btn btn-warning" onclick="fixCode()">
+                    <i class="fas fa-wrench"></i> Fix Code
+                </button>
+                <button class="btn btn-ghost" onclick="loadSample('python')">
+                    <i class="fab fa-python"></i> Python
+                </button>
+                <button class="btn btn-ghost" onclick="loadSample('javascript')">
+                    <i class="fab fa-js"></i> JavaScript
+                </button>
+                <button class="btn btn-ghost" onclick="loadSample('java')">
+                    <i class="fab fa-java"></i> Java
+                </button>
+                <button class="btn btn-ghost btn-sm" onclick="clearCode()">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Editor -->
+        <div class="editor-panel">
+            <div class="editor-header">
+                <div class="editor-title">
+                    <i class="fas fa-edit"></i> Code Editor
+                    <span class="lang-pill" id="langPill">detecting...</span>
+                </div>
+                <div class="editor-stats" id="editorStats">0 lines · 0 chars</div>
+            </div>
+            <div class="editor-container">
+                <div class="line-numbers" id="lineNumbers">1</div>
+                <textarea id="codeEditor" spellcheck="false"
+                    placeholder="Paste your Python, JavaScript, or Java code here...
+Language will be auto-detected!"></textarea>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results-panel">
+            <div class="tabs">
+                <button class="tab active" data-tab="review" onclick="switchTab('review')">
+                    <i class="fas fa-search"></i> Review
+                </button>
+                <button class="tab" data-tab="complexity" onclick="switchTab('complexity')">
+                    <i class="fas fa-project-diagram"></i> Complexity
+                </button>
+                <button class="tab" data-tab="metrics" onclick="switchTab('metrics')">
+                    <i class="fas fa-chart-bar"></i> Metrics
+                </button>
+                <button class="tab" data-tab="fixed" onclick="switchTab('fixed')">
+                    <i class="fas fa-wrench"></i> Fixed Code
+                </button>
+            </div>
+
+            <div class="tab-content active" id="content-review">
+                <div class="empty-state" id="reviewEmpty">
+                    <i class="fas fa-search fa-3x"></i>
+                    <p>Paste any Python, JavaScript or Java code<br>and click <strong>Review Code</strong></p>
+                </div>
+                <div id="reviewOutput" class="hidden"></div>
+            </div>
+
+            <div class="tab-content" id="content-complexity">
+                <div class="empty-state" id="complexityEmpty">
+                    <i class="fas fa-project-diagram fa-3x"></i>
+                    <p>Click <strong>Complexity</strong> to analyze function complexity</p>
+                </div>
+                <div id="complexityOutput" class="hidden"></div>
+            </div>
+
+            <div class="tab-content" id="content-metrics">
+                <div class="empty-state" id="metricsEmpty">
+                    <i class="fas fa-chart-bar fa-3x"></i>
+                    <p>Metrics appear after <strong>Review Code</strong></p>
+                </div>
+                <div id="metricsOutput" class="hidden"></div>
+            </div>
+
+            <div class="tab-content" id="content-fixed">
+                <div class="empty-state" id="fixedEmpty">
+                    <i class="fas fa-wrench fa-3x"></i>
+                    <p>Click <strong>Fix Code</strong> to get suggestions</p>
+                </div>
+                <div id="fixedOutput" class="hidden"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="overlay hidden" id="overlay">
+        <div class="spinner-box">
+            <div class="spinner"></div>
+            <p id="overlayText">Analyzing...</p>
+        </div>
+    </div>
+
+    <div id="toastBox"></div>
+
+    <footer class="footer">
+        <p>AI Code Review — Python · JavaScript · Java — Auto Language Detection</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
